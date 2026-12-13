@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Botón ejemplo website */
+.cta-web{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.6rem;padding:.8rem 1.4rem;border-radius:999px;background:#F7F0E6;color:#2A2420;text-decoration:none;font-family:var(--f-text);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .25s}
+.cta-web:hover{transform:translateY(-2px)}
+.cta-web.alt{background:var(--terracota);color:#F7F0E6;box-shadow:none;margin-top:0}
+
+/* Bazar page */
+.bz-hero img{filter:saturate(1.05)}
+.bz-hero{min-height:min(70vh,620px)}
+.pillars{margin-top:.4rem}
+.funnel .fn i{min-width:2rem}
+
+/* Video para inquilinos: grande, debajo del menú */
+#video-inquilinos{padding-block:clamp(2.2rem,4vw,3.4rem) clamp(2.6rem,5vw,4rem)}
+#video-inquilinos .head{margin-bottom:1.4rem}
+#video-inquilinos video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#111;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#video-inquilinos .vfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.2rem}
+#video-inquilinos ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;font-size:.88rem;counter-reset:c;max-width:860px}
+#video-inquilinos ol li{counter-increment:c;opacity:.78}
+#video-inquilinos ol li::before{content:counter(c) ". ";opacity:.7}
+#video-inquilinos ol li:not(:last-child)::after{content:" ·";opacity:.5}
+#video-inquilinos .vlinks{display:flex;flex-wrap:wrap;gap:.6rem}
+#video-inquilinos .vlinks a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;border-radius:999px;padding:.7rem 1.2rem;text-decoration:none;border:2px solid var(--terracota);color:var(--terracota)}
+#video-inquilinos .vlinks a.main{background:var(--terracota);color:#fff}
+</style>
+<title>Bazar Francés · Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: informe editorial de una columna con capítulos por fase; banda de imagen a sangre, índice fijo, tablas y barras como piezas de lectura. Mediterráneo cálido: cal, terracota, ocre, olivo y azul Pacífico. */
+:root{
+  --cal:#F2E9DC;        /* fondo: pared encalada al sol */
+  --cal-2:#E8DCC9;      /* superficie */
+  --ink:#2A2420;        /* texto */
+  --ink-2:#6B5F55;      /* texto secundario */
+  --terracota:#A9502C;  /* acento */
+  --ocre:#C08A35;
+  --olivo:#5F6A3A;
+  --mar:#1E4E63;
+  --linea:#D6C7B1;
+  --ok:#4E7A3C; --warn:#B7802A; --bad:#A83C2A;
+  --on-dark:#F7F0E6;
+  --f-display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-text:"Figtree", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --cal:#1C1916;--cal-2:#26211D;--ink:#EFE6DA;--ink-2:#B3A596;--terracota:#E08A63;--ocre:#D9A659;--olivo:#A3AE74;--mar:#7FB3C9;--linea:#3A332D;--ok:#8CBF73;--warn:#E0AE5A;--bad:#E57B66;--on-dark:#F7F0E6;color-scheme:dark}}
+:root[data-theme="dark"]{--cal:#1C1916;--cal-2:#26211D;--ink:#EFE6DA;--ink-2:#B3A596;--terracota:#E08A63;--ocre:#D9A659;--olivo:#A3AE74;--mar:#7FB3C9;--linea:#3A332D;--ok:#8CBF73;--warn:#E0AE5A;--bad:#E57B66;--on-dark:#F7F0E6;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--cal);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cal)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-height:1.12;margin:0}
+h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.4rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota)}
+.muted{color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--mar)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+
+/* Hero: imagen a sangre */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:var(--on-dark);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,14,.05) 30%,rgba(28,20,14,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:3.5rem;width:100%}
+.hero .eyebrow{color:#F0C9A0}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);font-weight:300;letter-spacing:-.025em;margin:.4rem 0 .6rem}
+.hero .sub{font-size:clamp(1.1rem,2.2vw,1.45rem);max-width:40ch;font-family:var(--f-display);font-weight:300}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.6rem;font-size:.9rem;opacity:.92}
+.cap{font-size:.75rem;color:var(--ink-2);margin-top:.5rem}
+.hero .cap{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:12px;color:#F0E2CF;opacity:.8;z-index:1;margin:0}
+
+/* Índice */
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--cal);border-bottom:1px solid var(--linea)}
+.toc .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding-block:.75rem;scrollbar-width:none}
+.toc a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:.88rem;font-weight:500}
+.toc a:hover{color:var(--terracota)}
+
+section{padding-block:clamp(3.5rem,7vw,6rem);border-bottom:1px solid var(--linea)}
+.head{display:grid;gap:.8rem;margin-bottom:2.4rem}
+.lead{font-size:1.18rem;max-width:62ch}
+.stack{display:grid;gap:2.4rem}
+
+/* Veredicto */
+.verdict{font-family:var(--f-display);font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:300;line-height:1.25;max-width:30ch;text-wrap:balance}
+.verdict em{font-style:normal;color:var(--terracota)}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:2.6rem}
+.fig{background:var(--cal);padding:1.3rem 1.2rem;display:grid;gap:.25rem;align-content:start}
+.fig b{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--mar)}
+.fig span{font-size:.88rem;color:var(--ink-2)}
+
+/* Método */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;counter-reset:s}
+.step{border-top:3px solid var(--ocre);padding-top:.8rem;display:grid;gap:.3rem}
+.step small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ocre)}
+.step b{font-family:var(--f-display);font-weight:600;font-size:1.15rem}
+.step span{font-size:.9rem;color:var(--ink-2)}
+
+/* Listas de hechos */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem 2rem}
+.fact{display:grid;gap:.35rem;min-width:0}
+.fact .k{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--olivo)}
+.fact p{font-size:.98rem}
+
+/* Escenarios */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:1fr 1fr auto;gap:10px;align-items:stretch}
+.axis-y{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.axis-x{grid-column:2/4;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:flex;justify-content:space-between}
+.sc{background:var(--cal-2);padding:1.2rem;display:grid;gap:.45rem;align-content:start;border-left:4px solid var(--c)}
+.sc .p{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--c)}
+.sc b{font-size:1.05rem}
+.sc p{font-size:.9rem;color:var(--ink-2)}
+@media (max-width:640px){.matrix{grid-template-columns:1fr;grid-template-rows:none}.axis-y,.axis-x{display:none}}
+
+/* Tablas */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;vertical-align:baseline;background:var(--c)}
+
+/* Galería de casas */
+.homes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.6rem}
+.home{display:grid;gap:.6rem;align-content:start;min-width:0}
+.home img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.home h3 span{font-family:var(--f-text);font-size:.85rem;font-weight:500;color:var(--ink-2);margin-left:.4rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;font-size:.9rem}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;background:var(--c);color:var(--on-dark)}
+
+/* Banda de imagen */
+.band{position:relative}
+.band img{width:100%;height:clamp(260px,46vw,520px);object-fit:cover;display:block}
+.band figcaption{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1080px;margin:0 auto}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.duo img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+
+/* Barras */
+.bars{display:grid;gap:.7rem}
+.bar{display:grid;grid-template-columns:minmax(120px,13rem) 1fr auto;gap:.9rem;align-items:center;font-size:.92rem}
+.bar .track{height:14px;background:var(--cal-2);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--c,var(--mar));width:var(--w)}
+.bar .v{font-variant-numeric:tabular-nums;min-width:3.5rem;text-align:right;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/3;grid-row:2}}
+
+/* Cita / posicionamiento */
+.quote{font-family:var(--f-display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:300;line-height:1.35;border-left:3px solid var(--terracota);padding-left:1.3rem;max-width:36ch}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem}
+.pillar{display:grid;gap:.25rem}
+.pillar b{font-family:var(--f-display);font-weight:600;font-size:1.1rem}
+.pillar span{font-size:.9rem;color:var(--ink-2)}
+
+/* Checklist */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.checks li{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;font-size:.97rem}
+.checks li::before{content:"";width:1rem;height:1rem;border:2px solid var(--terracota);margin-top:.28rem}
+
+/* Embudo */
+.funnel{display:grid;gap:4px}
+.fn{display:grid;grid-template-columns:2rem 1fr auto;gap:.8rem;align-items:center;padding:.55rem .9rem;background:var(--cal-2);width:var(--w);min-width:min(100%,300px);font-size:.92rem}
+.fn i{font-style:normal;font-weight:700;color:var(--terracota);font-variant-numeric:tabular-nums}
+.fn em{font-style:normal;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* Hoja de ruta */
+.road{display:grid;gap:0;border-left:2px solid var(--ocre);margin-left:.4rem}
+.ri{position:relative;padding:0 0 1.8rem 1.6rem;display:grid;gap:.35rem}
+.ri::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--ocre)}
+.ri .when{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ocre)}
+.ri b{font-family:var(--f-display);font-weight:600;font-size:1.15rem}
+.ri ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+
+/* Decisiones */
+.dec{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem 2rem}
+.dec li{counter-increment:d;display:grid;grid-template-columns:2.6rem 1fr;gap:.6rem;min-width:0}
+.dec li::before{content:counter(d,decimal-leading-zero);font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--terracota)}
+.dec b{display:block;margin-bottom:.15rem}
+.dec span{font-size:.92rem;color:var(--ink-2)}
+
+/* Gráfico SVG */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink-2);font-family:var(--f-text);font-size:12px}
+.chart .grid{stroke:var(--linea);stroke-width:1}
+.chart .line{fill:none;stroke:var(--terracota);stroke-width:2.5}
+.chart .area{fill:var(--terracota);opacity:.12}
+.chart .goal{stroke:var(--mar);stroke-dasharray:4 4;stroke-width:1.5}
+.chart .pt{fill:var(--cal);stroke:var(--terracota);stroke-width:2}
+.chart .goal-t{fill:var(--mar);font-weight:600}
+
+.note{font-size:.85rem;color:var(--ink-2);max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.4rem;align-items:start}
+.two>*{min-width:0}
+.qgroup{display:grid;gap:.5rem}
+.qgroup ol{margin:0;padding-left:1.2rem;font-size:.95rem;display:grid;gap:.3rem}
+footer{padding-block:3rem 4rem;font-size:.85rem;color:var(--ink-2)}
+footer .wrap{display:grid;gap:1rem}
+
+/* Selector de idioma */
+.lang{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));z-index:3;display:flex;gap:2px;background:rgba(20,14,10,.55);border-radius:999px;padding:3px}
+.lang a{color:#F7F0E6;text-decoration:none;font-family:var(--f-text);font-size:.8rem;font-weight:700;letter-spacing:.06em;padding:.3rem .8rem;border-radius:999px}
+.lang a[aria-current="page"]{background:#F7F0E6;color:#2A2420}
+.lang a:focus-visible{outline:2px solid #F0C9A0;outline-offset:2px}
+.hero::after{background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.32) 100%),linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,0) 55%)!important}
+
+/* Respuestas rápidas */
+.qa-tools{display:flex;gap:.6rem;flex-wrap:wrap}
+.qa-tools button{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--linea);background:var(--cal-2);color:var(--ink);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.qa-tools button:hover{border-color:var(--terracota);color:var(--terracota)}
+.qa{display:grid;gap:0;border-top:1px solid var(--linea)}
+.qa details{border-bottom:1px solid var(--linea)}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3rem 1fr 1.5rem;gap:.8rem;align-items:baseline;padding:1.15rem 0}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .n{font-family:var(--f-display);font-size:1.5rem;color:var(--terracota);font-variant-numeric:tabular-nums}
+.qa summary .t{font-family:var(--f-display);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.25}
+.qa summary .i{font-size:1.4rem;color:var(--ink-2);transition:transform .2s}
+.qa details[open] summary .i{transform:rotate(45deg)}
+.qa summary:hover .t{color:var(--terracota)}
+.qa .body{display:grid;gap:1.4rem;padding:0 0 2rem 3.8rem}
+.qa .short{font-size:1.12rem;max-width:70ch;border-left:3px solid var(--ocre);padding-left:1rem}
+.qa .short em{font-style:normal;font-weight:600;color:var(--terracota)}
+.qa .body>p{max-width:70ch;color:var(--ink-2);font-size:.95rem}
+.qa h4{margin:0;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--olivo)}
+.qa .tbl{overflow-x:auto}
+.qa table{width:100%;border-collapse:collapse;font-size:.9rem}
+.qa th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:.5rem .7rem;border-bottom:1px solid var(--linea)}
+.qa td{padding:.6rem .7rem;border-bottom:1px solid var(--linea);vertical-align:top}
+.qa tr.tot td{font-weight:600;color:var(--terracota)}
+.qa td:first-child{font-weight:600}
+.qa .acts td:first-child{white-space:nowrap;color:var(--mar)}
+.qa .facts{align-items:start}
+.qa .fact{align-content:start}
+.qa ul.vl{margin:0;padding-left:1.2rem;display:grid;gap:.45rem;max-width:72ch}
+.qa .figures{margin-top:0;grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.qa .figures{grid-template-columns:1fr 1fr}}
+.qa .figures .fig b{font-size:1.6rem}
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}
+.brand{background:var(--cal-2);padding:1rem 1.1rem;display:grid;gap:.45rem;align-content:start;border-top:3px solid var(--ocre)}
+.brand .hd{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.brand b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.brand .c{font-family:var(--f-display);font-size:1.5rem;color:var(--terracota);white-space:nowrap}
+.brand p{font-size:.9rem}
+.brand small{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mar)}
+.qa .refs{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.8rem;color:var(--ink-2)}
+.qa .refs a{color:var(--mar)}
+@media (max-width:640px){.qa .body{padding-left:0}.qa summary{grid-template-columns:2.2rem 1fr 1.2rem}}
+@media print{.qa details>*{display:block}.qa-tools{display:none}}
+</style>
+
+<header class="hero bz-hero">
+  <nav class="lang" aria-label="Idioma · Language"><a href="es.html" lang="es">ES</a><a href="index.html" aria-current="page" lang="en">EN</a></nav>
+  <img src="img/bazar-fachada.jpg" alt="Render of the Bazar Francés facade with lit shop windows">
+  <div class="wrap">
+    <p class="eyebrow">Consulting report · Second project · Casco Antiguo</p>
+    <h1>Bazar Francés</h1>
+    <p class="sub">Pasaje Creativo: an 1858 commercial landmark facing Plaza Santa Ana that reopens for lease, with a 4-star hotel on the upper floors.</p>
+    <div class="meta"><span>Plaza Santa Ana and Avenida B</span><span>38 spaces · 1,335 m² leasable</span><span>2027 goals: 10 leases in 90 days and 34 of 38 by year-end</span></div>
+  </div>
+  <p class="cap">Illustrative render · facade</p>
+</header>
+
+<nav class="toc" aria-label="Chapters">
+  <div class="wrap">
+    <a href="#video-inquilinos">Video</a>
+    <a href="#resumen">Summary</a>
+    <a href="#respuestas">Quick answers</a>
+    <a href="#mercado">Market</a>
+    <a href="#diagnostico">Diagnosis</a>
+    <a href="#concepto">Concept</a>
+    <a href="#inquilinos">Tenants</a>
+    <a href="#precio">Pricing</a>
+    <a href="#arriendo">Leasing</a>
+    <a href="#plan90">90 days</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#presupuesto">Budget</a>
+    <a href="#riesgos">Risks</a>
+    <a href="#decisiones">Decisions</a>
+  </div>
+</nav>
+
+<main>
+<section id="video-inquilinos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Video for future tenants · 2 min 12 s</p><h2>Everything a tenant needs to decide</h2></div>
+    <video controls preload="metadata" playsinline poster="img/bazar-inquilinos-en.jpg"><source src="video/bazar-inquilinos-en.mp4" type="video/mp4">Your browser does not play video.</video>
+    <div class="vfoot">
+      <ol><li>History since 1858</li><li>Location and two frontages</li><li>Market and expected traffic</li><li>4★ hotel upstairs</li><li>38 spaces and the floor plan</li><li>Curated mix</li><li>8 tenant benefits</li><li>Reference rent</li><li>2027 timeline</li><li>Book your tour</li></ol>
+      <div class="vlinks"><a class="main" href="video.html">▶ Interactive version by chapter</a><a href="video-es.html">Versión en español</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="resumen">
+  <div class="wrap">
+    <p class="eyebrow">Verdict</p>
+    <p class="verdict" style="margin-top:1rem">An <em>extraordinary</em> building, on the right square and with a hotel that brings its own customers, but today <em>without a commercial plan</em>: no price list, standard lease, opening date or leasing lead.</p>
+    <div class="figures">
+      <div class="fig"><b class="num">38</b><span>spaces: 35 shops, restaurant, gallery and storage</span></div>
+      <div class="fig"><b class="num">1,335 m²</b><span>of leasable area in enclosed shops</span></div>
+      <div class="fig"><b class="num">+328 m²</b><span>of concession area for stalls and activations</span></div>
+      <div class="fig"><b class="num">18 → 112</b><span>hotel rooms in Phase 1 and in the expansion</span></div>
+      <div class="fig"><b class="num">US$15k</b><span>2027 marketing, approved quarter by quarter</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="respuestas">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Quick answers · December 11, 2026 meeting</p><h2>Ten questions, answers with dates</h2><p class="lead">Each answer gives the key figure, who executes it, when, and the source. Dates follow the 13-week plan (January 4 to April 3, 2027) and the 2027 quarters.</p>
+      <div class="qa-tools"><button type="button" data-qa="open">Open all</button><button type="button" data-qa="close">Close all</button></div></div>
+    <div class="qa"><details open id="q1"><summary><span class="n">01</span><span class="t">What is the Bazar Francés?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">An open shopping arcade with 38 spaces in an 1858 building facing Plaza Santa Ana, with a 4★ hotel on the upper floors. It is positioned as <em>the passage of Panamanian design</em>: retail, food, art and services along a walk from the plaza to the street.</p><div class="facts"><div class="fact"><span class="k">Origin</span><p>In 1858 Máximo Heurtematte made it one of Panama's leading import houses; in 1935 it opened its department store facing Santa Ana.</p></div><div class="fact"><span class="k">Today</span><p>Dekel is reactivating it as a shopping arcade open to the public, with an urban hotel above.</p></div><div class="fact"><span class="k">Promise to visitors</span><p>A place to stay a while: buy local design, have a coffee, see art and learn the building's history.</p></div></div><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 1 · Jan 4–10, 2027</td><td>Approve this definition as the official text for the B2B kit, the website and Google Business</td><td>General Director</td><td>One message across every piece</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span></div></div></details><details id="q2"><summary><span class="n">02</span><span class="t">What are its physical characteristics?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">38 spaces: 35 shops, 1 restaurant, 1 gallery and 1 storage room. 1,335 m² of leasable area in enclosed shops, plus 328 m² of concession area for stands and activations. Retail on L000 and L100; hotel on L200 to L400.</p><div class="tbl"><table class=""><thead><tr><th scope="col">Level</th><th scope="col">Use</th><th scope="col">Details</th></tr></thead><tbody><tr><td>L100</td><td>Main shopping level</td><td>Entrance from Plaza Santa Ana; shops, restaurant and gallery</td></tr><tr><td>L000</td><td>Avenida B entrance</td><td>Shop 1: 171.73 m² · Shop 2: 76.32 m² · Lobby: 88.93 m²</td></tr><tr><td>L200–L400</td><td>4★ urban hotel</td><td>Phase 1: 18 rooms (6 per floor) · Phase 2: up to 112 · rooftop on L400</td></tr><tr><td>Common areas</td><td>Concession</td><td>328 m² for stands, pop-ups and activations</td></tr></tbody></table></div><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 1 · Jan 4–10, 2027</td><td>Technical sheet per shop: m², shop-front width, height, power, water and extraction</td><td>Commercial Manager + architect</td><td>38 sheets ready for the B2B kit</td></tr><tr><td>Week 2 · Jan 11–17, 2027</td><td>Define handover: shell or fitted out, by zone</td><td>Dekel</td><td>Condition written into the standard lease</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span></div></div></details><details id="q3"><summary><span class="n">03</span><span class="t">What are its geographic characteristics?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">It sits at the hinge between Casco Antiguo (a UNESCO World Heritage Site) and the Santa Ana neighborhood, with two frontages: Plaza Santa Ana / Avenida Central and Avenida B. It is the gateway to Casco for anyone arriving on foot along Avenida Central.</p><div class="facts"><div class="fact"><span class="k">Frontages</span><p>Plaza Santa Ana, with shop windows toward pedestrian Avenida Central, and a new entrance on Avenida B connected to Casco's shopping circuit.</p></div><div class="fact"><span class="k">Connections (approx.)</span><p>5 de Mayo Metro station ~1 km along Avenida Central · Cinta Costera a few blocks away · Amador cruise terminal ~7 km · Tocumen Airport ~25 km.</p></div><div class="fact"><span class="k">Public works that help</span><p>US$17 M in sidewalks between 5 de Mayo, Cinta Costera and Avenida B, and the city's Avenida Central façade recovery plan.</p></div></div><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 2 · Jan 11–17, 2027</td><td>5-minute walking map: hotels, tour stops, parking, banks and sights, for the B2B kit and for guests</td><td>Commercial Manager</td><td>Printed and digital map</td></tr><tr><td>Monthly from Jan 2027</td><td>Track public works nearby</td><td>Commercial Manager</td><td>Early warning to tenants and relief clause triggered on time</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span><a href="https://www.tvn-2.com/nacionales/tres-proyectos-17-millones-buscan-mejorar-aceras-5-de-mayo-cinta-costera_1_2231438.html" target="_blank" rel="noopener">TVN · US$17 M in sidewalks between 5 de Mayo, Cinta Costera and Avenida B</a><a href="https://www.tvn-2.com/nacionales/recuperacion-avenida-central-municipio-panama_1_2228944.html" target="_blank" rel="noopener">TVN · Avenida Central façade recovery plan</a></div></div></details><details id="q4"><summary><span class="n">04</span><span class="t">What are its economic characteristics?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">A rental asset with potential of US$401k to US$481k a year at full occupancy (US$25–30 per m²), in a district that draws high-spending tourists: Panama passed 3 million visitors in 2025 and each spends US$274 a day on average.</p><div class="figures"><div class="fig"><b class="num">US$401–481k</b><span>annual rent at 100% (1,335 m² at US$25–30 per m²)</span></div><div class="fig"><b class="num">≈US$404k</b><span>at 90% occupancy and US$28 per m²</span></div><div class="fig"><b class="num">US$274</b><span>daily spend per visitor (ATP)</span></div><div class="fig"><b class="num">3.2 M</b><span>visitors projected by the ATP for 2026</span></div><div class="fig"><b class="num">B/.14 M</b><span>Casco Peatonal impact in 2025</span></div><div class="fig"><b class="num">US$1.39 M</b><span>sold by artisans in 5 days at the 2026 National Fair</span></div></div><p>The 328 m² concession and events (designers' market, gallery) are extra income not included in the rent figure. Market prices are asking prices and are validated with a commercial broker.</p><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 1 · Jan 4–10, 2027</td><td>Validate rent by zone with a commercial broker</td><td>Commercial Manager</td><td>Approved price list</td></tr><tr><td>Week 4 · Jan 25–31, 2027</td><td>Income model by scenario (70%, 85%, 95%) with concession and events</td><td>General Director</td><td>2027 Bazar budget approved by Dekel</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span><a href="https://www.atp.gob.pa/wp-content/uploads/2026/05/MEMORIA-2025-PDF.pdf" target="_blank" rel="noopener">ATP · 2025 Annual Report</a><a href="https://www.tvn-2.com/nacionales/casco-peatonal-700-mil-visitantes-impacto-economico_1_2220354.html" target="_blank" rel="noopener">TVN · Casco Peatonal: 700,000 visitors and B/.14 M</a><a href="https://www.panamaamerica.com.pa/variedades/la-feria-nacional-de-artesanias-supero-los-13-millones-en-ventas-1265399" target="_blank" rel="noopener">Panamá América · National Crafts Fair 2026: US$1.39 M in sales</a></div></div></details><details id="q5"><summary><span class="n">05</span><span class="t">How many people pass through the area each day?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">There is no official daily count. Public figures give a range: on a normal day <em>thousands</em> of people move through Casco; in high season it reaches about <em>40,000 a day</em>, and a Casco Peatonal Sunday draws close to <em>70,000</em>. We confirm it with our own count in January.</p><div class="tbl"><table class=""><thead><tr><th scope="col">Public reference</th><th scope="col">Figure</th><th scope="col">Equivalent to</th></tr></thead><tbody><tr><td>Tourists visiting Casco each year (La Prensa)</td><td>≈1 million</td><td>≈2,700 tourists a day, not counting residents or workers</td></tr><tr><td>Holy Week 2026 (SPI)</td><td>≈300,000 in the week</td><td>≈40,000 people a day in high season</td></tr><tr><td>Casco Peatonal 2025 (City Hall)</td><td>700,000 over 10 editions</td><td>≈70,000 people per event Sunday</td></tr><tr><td>Cruise passengers Jan–Jul 2026 (AMP)</td><td>488,567</td><td>Casco is one of the main visits of each call</td></tr></tbody></table></div><p>Our own count: 7 days in a row at both entrances (Plaza Santa Ana and Avenida B), 10:00 to 20:00, plus one Casco Peatonal Sunday. Counted by time slot, separating tourists from locals by observation.</p><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 2 · Jan 11–17, 2027</td><td>7-day pedestrian count at both frontages</td><td>Commercial Manager + 2 counters</td><td>Our own figure by hour and day</td></tr><tr><td>Sunday Jan 31, 2027</td><td>Count during Casco Peatonal</td><td>Commercial Manager</td><td>Peak-day figure</td></tr><tr><td>Week 4 · Jan 25–31, 2027</td><td>Put the figure in the B2B kit and replace the estimates</td><td>General Director</td><td>Sales argument backed by a verifiable number</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <a href="https://www.prensa.com/sociedad/turismo-en-el-casco-antiguo-empresarios-piden-mas-seguridad-ante-aumento-de-visitantes/" target="_blank" rel="noopener">La Prensa · Tourism in Casco Antiguo (≈1 million tourists a year)</a><a href="https://www.laestrella.com.pa/panama/nacional/mas-de-300000-personas-visitan-el-casco-antiguo-durante-esta-semana-santa-2026-GB21317980" target="_blank" rel="noopener">La Estrella · Holy Week 2026 in Casco</a><a href="https://www.tvn-2.com/nacionales/casco-peatonal-700-mil-visitantes-impacto-economico_1_2220354.html" target="_blank" rel="noopener">TVN · Casco Peatonal: 700,000 visitors and B/.14 M</a><a href="https://www.panamaamerica.com.pa/sociedad/casco-peatonal-cumple-un-ano-con-mas-de-800-mil-visitantes-y-una-inyeccion-economica-de-14" target="_blank" rel="noopener">Panamá América · Casco Peatonal turns one with 800,000 visitors</a><a href="https://mundomaritimo.cl/noticias/editor/57073" target="_blank" rel="noopener">Mundo Marítimo · cruise passengers +21.6% (Jan–Jul 2026)</a></div></div></details><details id="q6"><summary><span class="n">06</span><span class="t">How many people are expected to visit the Bazar each day?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">Planning hypothesis for the first open year: <em>600 to 1,000 visits</em> on a weekday, <em>1,200 to 2,000</em> on weekends and <em>2,500 to 4,000</em> on a Casco Peatonal Sunday; 25,000 to 40,000 visits a month. Recalculated with the January count.</p><div class="tbl"><table class=""><thead><tr><th scope="col">Source of visits</th><th scope="col">Weekday</th><th scope="col">Weekend</th><th scope="col">Casco Peatonal Sunday</th></tr></thead><tbody><tr><td>Foot traffic on Plaza Santa Ana and Avenida B × 8–12% entry rate</td><td>550–900</td><td>1,100–1,800</td><td>2,400–3,800</td></tr><tr><td>Hotel guests · Phase 1 (18 rooms, ~70% occupancy)</td><td>25–35</td><td>30–40</td><td>30–40</td></tr><tr><td>Own events: gallery and designers' market</td><td>20–60</td><td>60–150</td><td>100–200</td></tr><tr class="tot"><td>Estimated total</td><td>600–1,000</td><td>1,200–2,000</td><td>2,500–4,000</td></tr></tbody></table></div><p>With hotel Phase 2 (up to 112 rooms), about 150 more people a day sleep in the building. From opening day, door counters at both entrances measure real visits every day.</p><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 4 · Jan 25–31, 2027</td><td>Recalculate the hypothesis with our own count</td><td>General Director</td><td>Expected figure for the B2B kit</td></tr><tr><td>Q3 2027 · Jul–Sep</td><td>Buy and install door counters at both entrances</td><td>Dekel</td><td>Daily measurement from day one</td></tr><tr><td>Monthly from opening</td><td>Visit report to tenants</td><td>Commercial Manager</td><td>Visits by day, hour and event</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span><a href="https://www.tvn-2.com/nacionales/casco-peatonal-700-mil-visitantes-impacto-economico_1_2220354.html" target="_blank" rel="noopener">TVN · Casco Peatonal: 700,000 visitors and B/.14 M</a></div></div></details><details id="q7"><summary><span class="n">07</span><span class="t">Which commercial alliances are recommended for development and daily visits?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">Seven alliances, in order: first those that unlock permits and local traffic (Casco Antiguo Office and City Hall), then those that bring tourists all year (hotel, ATP/Promtur, Copa Stopover, tour operators), and finally those that fill shops with local talent (National Crafts Fair and Panama Fashion Week).</p><div class="tbl"><table class=""><thead><tr><th scope="col">Partner</th><th scope="col">What it brings</th><th scope="col">When</th></tr></thead><tbody><tr><td>Casco Antiguo Office (Ministry of Culture)</td><td>Permit route, signage and use of areas in the heritage zone</td><td>Jan 2027, weeks 1–2</td></tr><tr><td>City Hall · Casco Peatonal</td><td>Bazar pop-up and designers' market every last Sunday of the month</td><td>From Jan 31, 2027</td></tr><tr><td>The building's hotel and neighboring hotels</td><td>Concierge referrals, welcome discounts and tours</td><td>Q3 2027, before opening</td></tr><tr><td>ATP / Promtur</td><td>Listing on tourismpanama.com and in Black Weekend (Oct 2–4 in 2026)</td><td>Q2–Q4 2027</td></tr><tr><td>Copa Airlines · Panama Stopover</td><td>Join the network of 80+ partner businesses; stopovers of up to 15 days and a goal of 250,000 travelers in 2026</td><td>Application in Q3 2027</td></tr><tr><td>Tour and cruise operators</td><td>A Bazar stop on Casco tours during the October–April season (60 calls at Amador in 2026-2027)</td><td>From Oct 2027</td></tr><tr><td>National Crafts Fair and Panama Fashion Week</td><td>Recruit artisans and designers for shops and pop-ups</td><td>Fair: Jul 2027 · PFW: Sep 2027</td></tr></tbody></table></div><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 1 · Jan 4–10, 2027</td><td>Meeting with the Casco Antiguo Office</td><td>General Director + Dekel</td><td>Permit and signage route in writing</td></tr><tr><td>Week 3 · Jan 18–24, 2027</td><td>Request a space at the Jan 31 Casco Peatonal</td><td>Commercial Manager</td><td>First Bazar pop-up</td></tr><tr><td>Q2 2027 · Apr–Jun</td><td>tourismpanama.com listing and Black Weekend application</td><td>General Director</td><td>The Bazar appears as a shopping destination</td></tr><tr><td>Q3 2027 · Jul–Sep</td><td>Panama Stopover partner application and agreements with 5 Casco hotels</td><td>General Director</td><td>Agreements signed before opening</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <a href="https://vlex.com.pa/vid/resolucion-094-2026-mc-1131743735" target="_blank" rel="noopener">vLex · Resolution 094-2026/MC/DNPC (Casco Antiguo Office powers)</a><a href="https://www.tvn-2.com/nacionales/casco-peatonal-700-mil-visitantes-impacto-economico_1_2220354.html" target="_blank" rel="noopener">TVN · Casco Peatonal: 700,000 visitors and B/.14 M</a><a href="https://www.prensa.com/economia/turistas-podran-hacer-escala-gratis-en-panama-por-15-dias/" target="_blank" rel="noopener">La Prensa · Stopover of up to 15 days at no extra airfare</a><a href="https://www.eltiempo.com/mas-contenido/una-conexion-que-se-transforma-en-destino-3535448" target="_blank" rel="noopener">El Tiempo · Panama Stopover and its 80+ partner businesses</a><a href="https://newsinamerica.com/pdcc/boletin/2026/programa-panama-stopover-de-copa-airlines-supera-los-200-mil-visitantes-en-2025/" target="_blank" rel="noopener">News in America · Stopover passed 200,000 visitors in 2025</a><a href="https://www.laestrella.com.pa/economia/panama-destino-de-compras-el-black-weekend-sera-del-2-al-4-de-octubre-con-hasta-70-de-descuento-DH25776342" target="_blank" rel="noopener">La Estrella · Black Weekend 2026 (Promtur, City Hall, Acodeco)</a><a href="https://www.prensa.com/economia/panama-espera-recibir-220-cruceros-en-la-temporada-2026-2027/" target="_blank" rel="noopener">La Prensa · 220 cruise calls in the 2026-2027 season</a><a href="https://www.panamaamerica.com.pa/variedades/la-feria-nacional-de-artesanias-supero-los-13-millones-en-ventas-1265399" target="_blank" rel="noopener">Panamá América · National Crafts Fair 2026: US$1.39 M in sales</a><a href="https://www.laestrella.com.pa/vida-y-cultura/moda/panama-fashion-week-2026-donde-la-moda-panamena-disena-su-presente-y-futuro-CG24445351" target="_blank" rel="noopener">La Estrella · Panama Fashion Week 2026</a></div></div></details><details id="q8"><summary><span class="n">08</span><span class="t">What added value does a tenant get by signing with the Bazar Francés?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">They don't just rent square meters: they join a destination with history, its own traffic and shared marketing. Eight concrete benefits, each with a delivery date.</p><ul class="vl"><li><b>An address with history:</b> a retail icon since 1858, with two shop-window frontages.</li><li><b>Customers who sleep upstairs:</b> 4★ hotel guests who walk through the arcade every day.</li><li><b>Scheduled traffic:</b> a gallery with a monthly program and a designers' market alongside Casco Peatonal.</li><li><b>Neighbors who don't compete:</b> a curated mix by category; no shop repeats the one next door.</li><li><b>Marketing included:</b> the Bazar announces each signed tenant and includes it in Google Business, social media, the map and tours.</li><li><b>Tourism channels:</b> joint presence in Panama Stopover, ATP/Promtur and agreements with hotels and operators.</li><li><b>Traffic data:</b> a monthly report of visits by day, hour and event.</li><li><b>A lease that protects:</b> rent starts at handover, with relief if public works block access.</li></ul><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 2 · Jan 11–17, 2027</td><td>Put the 8 benefits in the B2B kit</td><td>Commercial Manager</td><td>One sales argument</td></tr><tr><td>Weeks 5–6 · Feb 1–14, 2027</td><td>Move each benefit into the standard lease or its marketing annex</td><td>Lawyer + General Director</td><td>Enforceable benefits, not just promises</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <span>Bazar Francés · 2026 commercial presentation (Dekel)</span><a href="https://www.eltiempo.com/mas-contenido/una-conexion-que-se-transforma-en-destino-3535448" target="_blank" rel="noopener">El Tiempo · Panama Stopover and its 80+ partner businesses</a></div></div></details><details id="q9"><summary><span class="n">09</span><span class="t">Which brands would be approached for each category?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">These are candidates to contact, not agreements. They feed the 60-brand list that closes in week 2 (January 11–17, 2027). Design and coffee go first, since they anchor the concept.</p><div class="brandgrid"><div class="brand"><div class="hd"><b>Panamanian design and fashion</b><span class="c num">9</span></div><p>Michelle Ferrer (jewelry, already on Avenida B) · Curio · Verónica Angel · Franklin Panamá · Curu · Tu Mi Encanto · Monsters Panama · Breebaart · Toribio & Donato. Backups: Michelle Nassar, Zunilda Gutiérrez, Moisés Sandoya.</p><small>Contact: Q1 · Jan–Mar 2027</small></div><div class="brand"><div class="hd"><b>Premium crafts and local products</b><span class="c num">7</span></div><p>Guna molas (Flory Saltzman and cooperatives) · Sombrero pinta'o from La Pintada · Emberá-Wounaan tagua and cocobolo · Pre-Columbian-inspired jewelry · Basketry and textiles · Contemporary ceramics · Stationery and gifts with Panamanian design. Recruited from the 677 artisans at the National Fair.</p><small>Contact: Q1–Q2 2027 · Fair: Jul 2027</small></div><div class="brand"><div class="hd"><b>Coffee, sweets and drinks</b><span class="c num">6</span></div><p>Café Unido · Bajareque (Boquete geisha) · Artisan ice cream (to be confirmed) · Panamanian cacao chocolate · Panamanian craft drink or beer · Pastry and traditional sweets.</p><small>Contact: Q1 · Jan–Mar 2027</small></div><div class="brand"><div class="hd"><b>Visitor services</b><span class="c num">5</span></div><p>City Sightseeing Panamá (sales point) · Casco tour operator (e.g. Gamboa Tours) · Currency exchange and ATM · Pharmacy and convenience · Luggage storage with an information point.</p><small>Contact: Q2 · Apr–Jun 2027</small></div><div class="brand"><div class="hd"><b>Wellness and beauty</b><span class="c num">4</span></div><p>Heliconia (skincare for tropical skin) · Ohana Secrets (natural cosmetics) · Express massage or spa (like The Spa at Bristol, a Stopover partner) · Barbershop and beauty.</p><small>Contact: Q2 · Apr–Jun 2027</small></div><div class="brand"><div class="hd"><b>Flex and pop-up</b><span class="c num">4</span></div><p>Monthly rotation: Panama Fashion Week designers, National Fair artisans, Black Weekend brands and Casco market entrepreneurs.</p><small>Contact: From Q3 2027</small></div></div><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Week 2 · Jan 11–17, 2027</td><td>Close the 60-brand list with owner and contact</td><td>Commercial Manager</td><td>60 brands in the CRM</td></tr><tr><td>Weeks 3–8 · Jan 18–Feb 28, 2027</td><td>Contacts and tours, starting with design and coffee</td><td>Commercial Manager</td><td>25 tours done</td></tr><tr><td>Week 13 · Apr 3, 2027</td><td>First 10 leases signed</td><td>Commercial Manager</td><td>10 of 38 spaces</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <a href="https://www.ellas.pa/moda/panama-brilla-en-ferrer/" target="_blank" rel="noopener">Ellas · Michelle Ferrer&#x27;s boutique on Avenida B</a><a href="https://www.ellas.pa/estilo-vida/tres-disenadoras-moda-panama-sus-lineas-hogar/" target="_blank" rel="noopener">Ellas · Panamanian designers and their home lines</a><a href="https://www.ellas.pa/moda/mira-donde-vas-la-nueva-coleccion-de-la-marca-panamena-curio-y-casa-de-las-casas-con-prendas-estampadas-de-la-arquitectura-y-cotidianidad-de-panama/" target="_blank" rel="noopener">Ellas · Curio and Casa de las Casas</a><a href="https://investor.com.pa/lifestyle/style/moda/la-moda-se-apodera-del-casco-2/" target="_blank" rel="noopener">Investor · Fashion takes over Casco</a><a href="https://www.ellas.pa/moda/disenadores/panama-fashion-week-2024-esta-listo-para-tomarse-el-casco-viejo/" target="_blank" rel="noopener">Ellas · Panama Fashion Week 2024 in Casco</a><a href="https://www.laestrella.com.pa/vida-y-cultura/moda/panama-fashion-week-2026-donde-la-moda-panamena-disena-su-presente-y-futuro-CG24445351" target="_blank" rel="noopener">La Estrella · Panama Fashion Week 2026</a><a href="https://www.fodors.com/world/mexico-and-central-america/panama/panama-city/things-to-do/shopping" target="_blank" rel="noopener">Fodor&#x27;s · Shopping in Panama City (molas, Flory Saltzman)</a><a href="https://www.panamaamerica.com.pa/variedades/la-feria-nacional-de-artesanias-supero-los-13-millones-en-ventas-1265399" target="_blank" rel="noopener">Panamá América · National Crafts Fair 2026: US$1.39 M in sales</a><a href="https://www.afar.com/places/cafe-unido-panama" target="_blank" rel="noopener">Afar · Café Unido</a><a href="https://www.frommers.com/destinations/panama-city/restaurants/bajareque-coffee-house-and-roastery" target="_blank" rel="noopener">Frommer&#x27;s · Bajareque Coffee House</a><a href="https://www.laestrella.com.pa/vida-y-cultura/salud/heliconia-la-primera-linea-cosmetica-disenada-para-la-piel-del-tropico-OD16739241" target="_blank" rel="noopener">La Estrella · Heliconia, skincare for tropical skin</a><a href="https://www.laestrella.com.pa/vida-y-cultura/artesanas-que-emprenden-con-sostenibilidad-LC7884973" target="_blank" rel="noopener">La Estrella · Women artisans building sustainable businesses</a><a href="https://www.eltiempo.com/mas-contenido/una-conexion-que-se-transforma-en-destino-3535448" target="_blank" rel="noopener">El Tiempo · Panama Stopover and its 80+ partner businesses</a><a href="https://anywhere.com/panama/destinations/panama-city/tours/casco-antiguo-and-city-tour" target="_blank" rel="noopener">Anywhere · Casco Antiguo tour run by Gamboa Tours</a></div></div></details><details id="q10"><summary><span class="n">10</span><span class="t">What will the communication guidelines for tenants be?</span><span class="i" aria-hidden="true">+</span></summary><div class="body"><p class="short">A short manual, annexed to every lease, that makes 38 brands sound like one destination: the Bazar Francés brand comes first, each tenant has its own space, and every promotion complies with consumer protection law.</p><div class="tbl"><table class=""><thead><tr><th scope="col">Chapter</th><th scope="col">Rule</th><th scope="col">Timing</th></tr></thead><tbody><tr><td>1 · Brand</td><td>Bazar Francés is the umbrella brand; tenants sign off "at the Bazar Francés". Logos, colors and fonts in a downloadable kit.</td><td>Feb 2027</td></tr><tr><td>2 · Signs and windows</td><td>A single format, material and lighting, approved by the Casco Antiguo Office; no signs covering the façade.</td><td>Feb 2027</td></tr><tr><td>3 · Social media</td><td>Tag @bazarfrances and use #BazarFrances; at least 2 posts a month; the Bazar shares what follows the guide.</td><td>From signing</td></tr><tr><td>4 · Arrival announcement</td><td>Every signed tenant gets a joint announcement: photo, brand story and opening date.</td><td>From Mar 2027</td></tr><tr><td>5 · Shared calendar</td><td>Monthly agenda: gallery, designers' market, Casco Peatonal, cruise season and Black Weekend.</td><td>Quarterly</td></tr><tr><td>6 · Lawful promotions</td><td>Total price shown with taxes and no fake discounts (Law 45 of 2007 and its 2025 reform).</td><td>Always</td></tr><tr><td>7 · Approvals</td><td>Any piece using the Bazar brand is reviewed within 48 business hours.</td><td>Always</td></tr><tr><td>8 · Fund and report</td><td>Monthly contribution to the shared marketing fund and a monthly visit report for each tenant.</td><td>Monthly</td></tr></tbody></table></div><p>Tone: warm, historic and Panamanian. Three recurring themes: living history (from 1858 to today), doing business in Casco, and who is arriving.</p><h4>How it gets done</h4><div class="tbl"><table class="acts"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead><tbody><tr><td>Weeks 5–6 · Feb 1–14, 2027</td><td>Manual v1 approved by Dekel and reviewed by a lawyer</td><td>General Director</td><td>Annex ready before the first letters of intent</td></tr><tr><td>Week 9 · Mar 1–7, 2027</td><td>Sign it as an annex with the first leases</td><td>Commercial Manager</td><td>100% of tenants with a signed manual</td></tr><tr><td>Q3 2027 · Jul–Sep</td><td>Communication workshop with all tenants before opening</td><td>General Director</td><td>Agreed opening calendar</td></tr></tbody></table></div><div class="refs"><b>Sources:</b> <a href="https://vlex.com.pa/vid/resolucion-094-2026-mc-1131743735" target="_blank" rel="noopener">vLex · Resolution 094-2026/MC/DNPC (Casco Antiguo Office powers)</a><a href="https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/LIBRE_COMPETENCIA_Y_ASUNTOS_DEL_CONSUMIDOR/ley_45_de_2007_que_dicta_normas_sobre_proteccion_al_consumidor_y_defensa_de_la_competencia_y_otra_disposicion.pdf" target="_blank" rel="noopener">Judicial Branch · Law 45 of 2007 (consumer protection)</a><a href="https://www.prensa.com/politica/precio-marcado-precio-pagado-ya-es-ley-en-panama/" target="_blank" rel="noopener">La Prensa · &quot;Marked price, paid price&quot; is now law</a></div></div></details></div>
+    <p class="note">Expected traffic, rents and targets are planning hypotheses, not guarantees. The brands listed are candidates to contact and have no agreement with the Bazar.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-qa]').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.qa==='open';document.querySelectorAll('.qa details').forEach(d=>d.open=o)}));
+addEventListener('beforeprint',()=>document.querySelectorAll('.qa details').forEach(d=>d.open=true));
+</script>
+
+
+<figure class="band" style="margin:0">
+  <div class="duo">
+    <img src="img/bazar-vestibulo.jpg" alt="Render of the Bazar Francés lobby" loading="lazy">
+    <img src="img/bazar-plano-l000.jpg" alt="Floor plan of the Bazar Francés L000 level" loading="lazy" style="object-fit:contain;background:var(--cal-2)">
+  </div>
+  <figcaption class="cap">Illustrative images · lobby and L000 floor plan</figcaption>
+</figure>
+
+<section id="mercado">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">The Casco Antiguo market</p><h2>The people are already there. What's missing is somewhere to shop.</h2></div>
+    <div class="figures" style="margin-top:0">
+      <div class="fig"><b class="num">3.0 M</b><span>international visitors to Panama in 2025 (+8.4%)</span></div>
+      <div class="fig"><b class="num">US$274</b><span>daily spend per visitor (ATP)</span></div>
+      <div class="fig"><b class="num">+21.6%</b><span>cruise passengers, January to July 2026</span></div>
+      <div class="fig"><b class="num">700k</b><span>people at 10 editions of Casco Peatonal (2025)</span></div>
+      <div class="fig"><b class="num">US$25–35</b><span>asking rent per m² per month for Casco retail</span></div>
+    </div>
+    <p class="note">Sources: ATP via La Estrella (Mar. 2026); Mundo Marítimo (Aug. 2026); TVN (Dec. 2025); Engel &amp; Völkers and Encuentra24 listings (asking prices, not closed deals).</p>
+  </div>
+</section>
+
+<section id="diagnostico">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Diagnosis</p><h2>A great building without a commercial plan</h2></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Strengths</span><p>Historic 1858 building. Two frontages: Plaza Santa Ana and Avenida B. A hotel upstairs that brings its own customers every day.</p></div>
+      <div class="fact"><span class="k">Opportunities</span><p>Tourism and cruises on the rise. Casco Peatonal every month. Panamanian design has no showcase of its own in Casco.</p></div>
+      <div class="fact"><span class="k" style="color:var(--warn)">Weaknesses</span><p>Price list and lease are blank. No opening date: permits, fire department and occupancy are pending. No leasing lead or sales kit.</p></div>
+      <div class="fact"><span class="k" style="color:var(--bad)">Threats</span><p>Nearby public works, which can cut a shop's sales by 35% to 60%. The Avenida Central facade plan. Limited access and parking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="concepto">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">The proposal · concept</p><h2>The Panamanian design passage</h2>
+      <p class="lead muted">A pedestrian route from square to street: whoever enters on one side leaves on the other, past every shop window, while hotel guests come down to the passage every day.</p></div>
+    <div class="steps">
+      <div class="step"><small>Entrance</small><b>Plaza Santa Ana</b><span>The most visible frontage, with the highest-value windows.</span></div>
+      <div class="step"><small>L100</small><b>Shop windows</b><span>Fashion, design and coffee in boutique-size shops.</span></div>
+      <div class="step"><small>Lobby</small><b>Gallery and restaurant</b><span>The anchors: food, art and events.</span></div>
+      <div class="step"><small>L000</small><b>Avenida B</b><span>Two street-facing shops of 172 and 76 m².</span></div>
+      <div class="step"><small>Above</small><b>4★ hotel</b><span>From 18 to 112 rooms: guests who come down every day.</span></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><b>Made in Panama</b><span>Local brands and design</span></div>
+      <div class="pillar"><b>Flavor</b><span>Coffee, restaurant and Panamanian products</span></div>
+      <div class="pillar"><b>Culture</b><span>Gallery and a monthly agenda</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="inquilinos">
+  <div class="wrap two">
+    <div class="stack" style="gap:1rem">
+      <p class="eyebrow">Proposed tenant mix</p>
+      <h2>35 shops, none competing with its neighbor</h2>
+      <p class="lead muted">Anchors on their own: the restaurant and the gallery. In the 328 m² concession area, a rotating designers' market on the last Sunday of each month, alongside Casco Peatonal.</p>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>Panamanian design and fashion</span><span class="track"><span class="fill" style="--w:100%;--c:var(--ocre)"></span></span><span class="v">9</span></div>
+      <div class="bar"><span>Premium crafts and local products</span><span class="track"><span class="fill" style="--w:78%;--c:var(--terracota)"></span></span><span class="v">7</span></div>
+      <div class="bar"><span>Coffee, sweets and drinks</span><span class="track"><span class="fill" style="--w:67%;--c:#C9785A"></span></span><span class="v">6</span></div>
+      <div class="bar"><span>Visitor services</span><span class="track"><span class="fill" style="--w:56%;--c:var(--mar)"></span></span><span class="v">5</span></div>
+      <div class="bar"><span>Wellness and beauty</span><span class="track"><span class="fill" style="--w:44%;--c:var(--olivo)"></span></span><span class="v">4</span></div>
+      <div class="bar"><span>Flex and pop-up</span><span class="track"><span class="fill" style="--w:44%;--c:var(--ink-2)"></span></span><span class="v">4</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="precio">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Pricing by zone</p><h2>A starting rent of US$25–30 per m², not US$15</h2></div>
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Monthly rent per m², by zone</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Zone</th><th class="r">US$ per m² per month</th></tr></thead>
+          <tbody>
+            <tr><td>Windows facing Plaza Santa Ana</td><td class="r">30–35</td></tr>
+            <tr><td>Avenida B (L000)</td><td class="r">26–30</td></tr>
+            <tr><td>L100 interiors</td><td class="r">22–26</td></tr>
+            <tr><td>Restaurant, gallery and large spaces</td><td class="r">18–22</td></tr>
+          </tbody></table></div>
+        <p class="note">Market asking prices, to be validated by a commercial broker within a week.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Annual rent at 100% occupancy</h3>
+        <div class="bars">
+          <div class="bar"><span>At US$25 per m²</span><span class="track"><span class="fill" style="--w:83%;--c:var(--ink-2)"></span></span><span class="v">$401k</span></div>
+          <div class="bar"><span>At US$28 per m²</span><span class="track"><span class="fill" style="--w:93%;--c:var(--ocre)"></span></span><span class="v">$449k</span></div>
+          <div class="bar"><span>At US$30 per m²</span><span class="track"><span class="fill" style="--w:100%;--c:var(--terracota)"></span></span><span class="v">$481k</span></div>
+        </div>
+        <p class="note">On 1,335 m², excluding the concession area. At 90% occupancy and US$28: about US$404k a year.</p>
+      </div>
+    </div>
+    <div class="stack" style="gap:.8rem">
+      <h3>Terms still to be defined</h3>
+      <div class="tbl"><table><tbody>
+        <tr><td>Monthly rent by zone</td><td class="r muted">US$__ per m²</td></tr>
+        <tr><td>Minimum term</td><td class="r muted">__ years</td></tr>
+        <tr><td>Annual increase</td><td class="r muted">__%</td></tr>
+        <tr><td>Common-area maintenance</td><td class="r muted">US$__ per m²</td></tr>
+        <tr><td>Security deposit</td><td class="r muted">__ months</td></tr>
+        <tr><td>Shop delivery</td><td class="r muted">Shell or fitted out</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="arriendo">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Leasing plan</p><h2>Anchors first, the rest follow</h2></div>
+    <div class="road">
+      <div class="ri"><span class="when">December 2026 – January 2027</span><b>Get ready to lease</b><ul><li>Price list, standard lease, B2B kit and a list of 60 target brands</li></ul></div>
+      <div class="ri"><span class="when">February – March 2027</span><b>The anchors</b><ul><li>Restaurant, gallery and two anchor brands · 10 leases signed in 90 days</li></ul></div>
+      <div class="ri"><span class="when">April – September 2027</span><b>Fill by category</b><ul><li>19 spaces in June and 29 in September</li></ul></div>
+      <div class="ri" style="padding-bottom:0"><span class="when">Once occupancy is reached</span><b>Opening</b><ul><li>34 of 38 spaces leased by the end of 2027; date subject to permits, fire department and occupancy certificate</li></ul></div>
+    </div>
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>First-90-day funnel</h3>
+        <div class="funnel">
+          <div class="fn" style="--w:100%"><i>60</i><span>Brands contacted</span><em>—</em></div>
+          <div class="fn" style="--w:88%"><i>40</i><span>Qualified</span><em>67%</em></div>
+          <div class="fn" style="--w:76%"><i>25</i><span>Building tours</span><em>63%</em></div>
+          <div class="fn" style="--w:64%"><i>14</i><span>Offers or letters of intent</span><em>56%</em></div>
+          <div class="fn" style="--w:52%"><i>10</i><span>Leases signed</span><em>71%</em></div>
+        </div>
+        <p class="note">Planning assumptions, replaced with real data after 4 weeks. Also tracked in m² signed (of 1,335) and committed monthly rent.</p>
+      </div>
+      <div class="qgroup"><h3>How we lease, step by step</h3>
+        <ol>
+          <li><b>Map:</b> 60 brands by category: food, design and fashion, crafts, tourist services, gallery and anchor.</li>
+          <li><b>Contact:</b> a call or visit to the brand owner, with the Bazar kit and ATP tourism data.</li>
+          <li><b>Tour:</b> a walk through the building with the shop plan and the hotel plan.</li>
+          <li><b>Offer:</b> a letter of intent with rent, term, shop delivery and grace months.</li>
+          <li><b>Sign:</b> standard lease and deposit; announce the tenant to attract the next ones.</li>
+        </ol>
+        <p class="muted" style="font-size:.9rem">CRM stages: brand identified · contacted · tour done · letter of intent · negotiation · lease signed · shop delivered. Owner: the Commercial Manager.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan90">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Execution</p><h2>Thirteen weeks, January 4 to April 3, 2027</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Weeks</th><th>Bazar Francés</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Jan 4–10</td><td>Price list and standard lease approved</td></tr>
+        <tr><td>2 · Jan 11–17</td><td>List of 60 brands and B2B kit</td></tr>
+        <tr><td>3 · Jan 18–24</td><td>First contacts and tours</td></tr>
+        <tr><td>4 · Jan 25–31</td><td>Tours</td></tr>
+        <tr><td>5–6 · Feb 1–14</td><td>First letters of intent</td></tr>
+        <tr><td>7–8 · Feb 15–28</td><td>Negotiations; tour for commercial brokers</td></tr>
+        <tr><td>9 · Mar 1–7</td><td>First leases</td></tr>
+        <tr><td>10–11 · Mar 8–21</td><td>Announcement of signed tenants</td></tr>
+        <tr><td>12–13 · Mar 22–Apr 3</td><td>Goal of 10 leases and the Q2 decision</td></tr>
+      </tbody></table></div>
+    <p class="note">In parallel, with no fixed date: permits, fire department and occupancy certificate, which depend on third parties.</p>
+  </div>
+</section>
+
+<section id="marketing">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Marketing and activation</p><h2>Brands first, then the public</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Quarter</th><th>Campaign</th><th class="r">Cumulative goal</th></tr></thead>
+      <tbody>
+        <tr><td>Q1 · Jan–Mar</td><td>"Be part of the new story" · pre-leasing: B2B kit, list of 60 brands, tours</td><td class="r">10</td></tr>
+        <tr><td>Q2 · Apr–Jun</td><td>"Who's arriving" · announcing signed tenants to attract the next ones</td><td class="r">19</td></tr>
+        <tr><td>Q3 · Jul–Sep</td><td>"Almost open" · pre-opening with the hotel</td><td class="r">29</td></tr>
+        <tr><td>Q4 · Oct–Dec</td><td>"We're open" · launch if occupancy is approved</td><td class="r">34</td></tr>
+      </tbody></table></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Brands (B2B)</span><p>The Panamanian design network and Fashion Chamber, commercial brokers, LinkedIn twice a week and private tours with each shop's plan.</p></div>
+      <div class="fact"><span class="k">Public, before opening</span><p>Pop-ups at Casco Peatonal, Instagram with the building's history and an announcement for each signed brand. A Google Business profile for maps and search.</p></div>
+      <div class="fact"><span class="k">Hotel</span><p>Packages and tours for guests, and tenant discounts at check-in.</p></div>
+      <div class="fact"><span class="k">Three content themes</span><p>Living history (from 1858 to today), doing business in Casco (visitors, spend and the hotel) and who's arriving (each signed tenant).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">2027 investment</p><h2>US$15,000 of marketing, by quarter</h2></div>
+    <p class="note" style="border-left:4px solid var(--ocre);font-size:1rem;max-width:72ch;padding-left:1rem"><b>These budgets are recommendations.</b> Every amount and its split can change based on results.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Use</th><th class="r">Q1</th><th class="r">Q2</th><th class="r">Q3</th><th class="r">Q4</th><th class="r">Year</th></tr></thead>
+      <tbody>
+        <tr><td>B2B materials and photography</td><td class="r">2,500</td><td class="r">1,000</td><td class="r">500</td><td class="r">500</td><td class="r">4,500</td></tr>
+        <tr><td>B2B ads (LinkedIn and Meta)</td><td class="r">1,500</td><td class="r">1,500</td><td class="r">1,500</td><td class="r">500</td><td class="r">5,000</td></tr>
+        <tr><td>Tours and events</td><td class="r">2,000</td><td class="r">1,500</td><td class="r">1,000</td><td class="r">1,000</td><td class="r">5,500</td></tr>
+        <tr><td><b>Total</b></td><td class="r"><b>6,000</b></td><td class="r"><b>4,000</b></td><td class="r"><b>3,000</b></td><td class="r"><b>2,000</b></td><td class="r"><b>15,000</b></td></tr>
+      </tbody></table></div>
+    <p class="note">Outside this budget: fees, salaries and commissions. The Commercial Manager (US$1,800 a month) runs Bazar leasing and Kaelo funnel control. Both projects are led by the General Director of Marketing and Sales.</p>
+  </div>
+</section>
+
+<section id="riesgos">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Risks</p><h2>What to anticipate</h2></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Nearby public works</span><p>A relief clause or grace months if works block access.</p></div>
+      <div class="fact"><span class="k">Avenida Central facade plan</span><p>Budget for facade and signage before marketing.</p></div>
+      <div class="fact"><span class="k">No opening date</span><p>Leases that start at shop delivery, not at signing. Pre-lease without promising a date.</p></div>
+      <div class="fact"><span class="k">Low season</span><p>A fixed agenda: a monthly gallery event and the designers' market alongside Casco Peatonal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisiones" style="border-bottom:0">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">For Dekel</p><h2>What needs to be decided now</h2></div>
+    <ol class="dec">
+      <li><div><b>Approve the price list and standard lease</b><span>Rent by zone, term, increase, maintenance, deposit and delivery condition.</span></div></li>
+      <li><div><b>Appoint the leasing lead</b><span>The Commercial Manager, with the B2B kit and the list of 60 brands.</span></div></li>
+      <li><div><b>Open the conversation with the Panamanian design network</b><span>The anchor brands define the passage concept.</span></div></li>
+      <li><div><b>Confirm the permit path</b><span>Fire department, occupancy certificate and operating notice, to estimate the opening.</span></div></li>
+    </ol>
+    <div class="qgroup"><h3>Open questions</h3><ol>
+      <li>What rent, term, increase and deposit will each zone have?</li>
+      <li>Will shops be delivered as shell or fitted out?</li>
+      <li>Is there an estimated date for the occupancy certificate?</li>
+      <li>Who will be the Bazar's commercial contact?</li>
+    </ol></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sources:</b> Bazar Francés 2026 commercial presentation; the consultancy's Commercial Direction and 2027 Commercial Plan; ATP tourism data and Casco Antiguo market listings.</p>
+    <p>Rents, goals and conversion rates are planning proposals, not guarantees. Market prices are asking prices, not closed deals, and must be validated by a commercial broker. Images are illustrative renders.</p>
+  </div>
+</footer>
+
+</body></html>
